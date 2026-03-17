@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css" />
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/ScrollSmoother.min.js"></script>
+    <title>Portfolio</title>
+  </head>
+  <body>
+    <header></header>
+    <div id="smooth-wrapper">
+      <div id="smooth-content">
+        <main>
+          <section class="hero">
+            <h1>PAULIN FAIVRE</h1>
+            <div class="hero__img">
+              <img class="hero__base" src="assets/img/base.png" />
+              <img
+                class="hero__ph"
+                id="ph-1"
+                src="assets/img/ph-top-left.png"
+              />
+              <img
+                class="hero__ph"
+                id="ph-2"
+                src="assets/img/ph-bottom-center.png"
+              />
+              <img
+                class="hero__ph"
+                id="ph-3"
+                src="assets/img/ph-top-right.png"
+              />
+            </div>
+          </section>
+          <div style="height: 5000px; width: 100%; z-index: 3"></div>
+        </main>
+        <footer></footer>
+      </div>
+    </div>
+
+    <script src="js/anim.js"></script>
+  </body>
+</html>
