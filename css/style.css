@@ -7,27 +7,54 @@
 }
 
 body {
-  margin: 0;
   padding: 0;
   background-color: black;
+  color: white;
+}
+
+main {
+  margin: 0 32px;
 }
 
 h1 {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: max-content;
   font-family: "Bebas Neue", sans-serif;
-  font-size: 18vw;
+  font-size: 64px;
   font-weight: 400;
   letter-spacing: -2%;
   color: white;
-  z-index: 2;
+  line-height: 50px;
 }
 
-p {
+h2 {
+  position: absolute;
+  left: 50%;
+  top: -35%;
+  transform: translateX(-50%);
+  width: auto;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 250px;
+  font-weight: 400;
+  letter-spacing: -5px;
+  color: white;
+  white-space: nowrap;
+  opacity: 0.5;
+}
+
+p,
+a {
   font-family: "Manrope", sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  color: white;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.bold {
+  font-weight: 700;
 }
 
 .hero {
@@ -67,10 +94,49 @@ p {
   left: 60.7%;
 }
 
+.a-propos {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-top: 100px;
+}
+
+.a-propos__container {
+  position: relative;
+  width: 100%;
+}
+.a-propos__container .a-propos__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+}
+.a-propos__container .a-propos__part1 {
+  display: flex;
+  flex-direction: row;
+  gap: 24px;
+}
+.a-propos__container .a-propos__part1-corner {
+  background: linear-gradient(white, white) top left, linear-gradient(white, white) top left, linear-gradient(white, white) top right, linear-gradient(white, white) top right, linear-gradient(white, white) bottom left, linear-gradient(white, white) bottom left, linear-gradient(white, white) bottom right, linear-gradient(white, white) bottom right;
+  background-size: 20px 2px, 2px 20px;
+  background-repeat: no-repeat;
+}
+.a-propos__container .a-propos__part1-text {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.a-propos__container .a-propos__part2 {
+  display: flex;
+  align-items: center;
+}
+.a-propos__container .a-propos__part3 {
+  grid-column: 1/-1;
+}
+
 @media (width >= 768px) {
-  h1 {
-    font-size: 16vw;
-  }
   .hero__img {
     transform: translate(-50%, -50%) rotate(0);
     width: 50%;

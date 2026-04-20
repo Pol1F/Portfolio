@@ -51,7 +51,7 @@ gsap.to(ph2, {
     markers: true,
     onLeave: (self) => {
       self.kill(false);
-      gsap.to(ph2, { x: -spacePh2.left, duration: 1 });
+      gsap.to(ph2, { x: -spacePh2.left + 32, duration: 1 });
     },
   },
 });
