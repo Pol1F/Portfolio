@@ -97,23 +97,6 @@ function initAnimations() {
     },
   });
 
-  /* let typeSplit = new SplitType("#a-propos__biographie", {
-  types: "lines, words, chars",
-  tagName: "span",
-});
-
-gsap.from("#a-propos__biographie .word", {
-  opacity: 0.3,
-  duration: 0.9,
-  ease: "power4.out",
-  stagger: 0.1,
-  scrollTrigger: {
-    trigger: "#a-propos__biographie",
-    start: "top 80%",
-    markers: true,
-  },
-}); */
-
   const split = new SplitText("#a-propos__biographie", {
     type: "words",
   });
@@ -251,54 +234,146 @@ gsap.from("#a-propos__biographie .word", {
 
   const container = document.querySelector(".projets__wrapper");
 
-  gsap.to(container, {
-    /* x: () => -(container.scrollWidth - window.innerWidth) - window.innerWidth / 2, */
-    x: () => -(container.scrollWidth - window.innerWidth) - 32 * 2,
-    ease: "none",
-    scrollTrigger: {
-      trigger: ".projets",
-      start: "top top",
-      pin: true,
-      scrub: 1,
-      invalidateOnRefresh: true,
-      /* markers: true, */
-      /* end: () => "+=" + (container.scrollWidth - window.innerWidth), */
-    },
+  let mm = gsap.matchMedia();
+
+  mm.add("(min-width: 769px)", () => {
+    const container = document.querySelector(".projets__wrapper");
+
+    gsap.to(container, {
+      x: () => -(container.scrollWidth - window.innerWidth),
+      ease: "none",
+      scrollTrigger: {
+        trigger: ".projets",
+        start: "top top",
+        pin: true,
+        scrub: 1,
+        invalidateOnRefresh: true,
+      },
+    });
+
+    const tlProjetsShow = gsap.timeline({
+      scrollTrigger: {
+        trigger: container,
+        start: "top 100%",
+        end: "bottom top",
+        scrub: true,
+        markers: true,
+      },
+    });
+
+    tlProjetsShow
+      .fromTo("#pr1", { yPercent: 100 }, { yPercent: 0, duration: 0.7 })
+      .fromTo(
+        "#pr2",
+        { yPercent: 100 },
+        { yPercent: 0, duration: 0.7 },
+        "-=0.4",
+      )
+      .fromTo(
+        "#pr3",
+        { yPercent: 100 },
+        { yPercent: 0, duration: 0.7 },
+        "-=0.4",
+      );
   });
 
-  const tlProjetsShow = gsap.timeline({
-    scrollTrigger: {
-      trigger: container,
-      start: "top 100%",
-      end: "bottom top",
-      scrub: true,
-      markers: true,
-    },
-  });
+  // Setup for projects
 
-  tlProjetsShow
-    .fromTo("#pr1", { yPercent: 100 }, { yPercent: 0, duration: 0.7 })
-    .fromTo("#pr2", { yPercent: 100 }, { yPercent: 0, duration: 0.7 }, "-=0.4")
-    .fromTo("#pr3", { yPercent: 100 }, { yPercent: 0, duration: 0.7 }, "-=0.4");
+  const projects = document.querySelectorAll(".projets__panel");
 
-  const pr1 = document.querySelector("#pr1");
+  const cleanups = [];
 
   let isOpen = false;
 
-  function handleClick() {
-    isOpen = !isOpen;
+  projects.forEach((project) => {
+    const projectId = project.id;
 
-    document.body.classList.toggle("no-scroll", isOpen);
-    smoother.paused(isOpen);
+    const prOpen = document.querySelector(`#${projectId}--open`);
 
-    gsap.to(pr1, {
-      duration: 0.8,
-      scale: isOpen ? 10 : 1,
-      ease: "power2.inOut",
+    const prClose = prOpen.querySelector(".cross");
+
+    document.body.appendChild(prOpen);
+
+    const tlOpen = gsap.timeline({ paused: true });
+
+    tlOpen
+
+      .fromTo(
+        prOpen,
+
+        { opacity: 0 },
+
+        { opacity: 1, duration: 0.7 },
+      )
+
+      .fromTo(
+        ".projets__part1",
+
+        { opacity: 0 },
+
+        { opacity: 1, duration: 0.7 },
+      )
+
+      .fromTo(
+        ".projets__part2 > :first-child",
+
+        { opacity: 0, yPercent: -100 },
+
+        { opacity: 1, yPercent: 0, duration: 0.7, ease: "power2.out" },
+
+        "<",
+      )
+
+      .fromTo(
+        ".projets__part2 > :last-child",
+
+        { opacity: 0, yPercent: 100 },
+
+        { opacity: 1, yPercent: 0, duration: 0.7, ease: "power2.out" },
+
+        "<",
+      );
+
+    function open() {
+      if (isOpen) return;
+
+      isOpen = true;
+
+      document.body.classList.add("no-scroll");
+
+      smoother.paused(true);
+
+      prOpen.classList.remove("is-hidden");
+
+      prOpen.classList.add("is-flex");
+
+      tlOpen.play();
+    }
+
+    function close() {
+      isOpen = false;
+
+      document.body.classList.remove("no-scroll");
+
+      smoother.paused(false);
+
+      tlOpen.reverse().then(() => {
+        prOpen.classList.add("is-hidden");
+
+        prOpen.classList.remove("is-flex");
+      });
+    }
+
+    project.addEventListener("click", open);
+
+    prClose.addEventListener("click", close);
+
+    cleanups.push(() => {
+      project.removeEventListener("click", open);
+
+      prClose.removeEventListener("click", close);
     });
-  }
-
-  pr1.addEventListener("click", handleClick);
+  });
 
   ScrollTrigger.refresh();
 
@@ -313,39 +388,16 @@ gsap.from("#a-propos__biographie .word", {
     split.revert();
     split2.revert();
 
-    pr1.removeEventListener("click", handleClick);
+    cleanups.forEach((clean) => clean());
   };
 }
-
-/* const aProposTitle = document.querySelector("#a-propos__title");
-const hero = document.querySelector(".hero");
-const space = document.querySelector(".space");
-
-function sectionSpace() {
-  const aProposTitleTop = aProposTitle.getBoundingClientRect().top;
-  const heroBottom = hero.getBoundingClientRect().bottom;
-  console.log(aProposTitleTop - aProposTitle.offsetHeight / 2, heroBottom);
-
-  if (aProposTitleTop - aProposTitle.offsetHeight / 2 <= heroBottom) {
-    space.classList.add("is-active");
-    space.style.height = aProposTitle.offsetHeight + "px";
-  } else {
-    space.classList.remove("is-active");
-    space.style.height = "0px";
-  }
-} */
 
 let cleanup;
 
 window.addEventListener("load", () => {
   cleanup = initAnimations();
-  /* sectionSpace(); */
 });
 
-/* window.addEventListener("resize", () => {
-  sectionSpace();
-});
- */
 window.addEventListener("beforeunload", () => {
   cleanup && cleanup();
 });
