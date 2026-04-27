@@ -1,3 +1,4 @@
+@charset "UTF-8";
 /* $fontS-primary: 1.125rem; */
 *,
 *::before,
@@ -434,7 +435,7 @@ a {
   gap: 2rem;
   height: 100%;
   width: 50%;
-  max-height: 1000px;
+  /* max-height: 1000px; */
   padding: 2rem 0 2rem 2rem;
 }
 
@@ -456,13 +457,15 @@ a {
   justify-content: space-between;
   gap: 32px;
   height: 100%;
-  max-height: 1000px;
+  /* max-height: 1000px; */
   width: 50%;
   overflow: hidden;
 }
 .projets__part2 img {
-  display: block;
-  max-width: 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* remplit sans déformer */
+  /* max-width: 100%; */
   /* border-bottom-left-radius: 1rem;
   border-top-left-radius: 1rem; */
 }
