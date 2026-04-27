@@ -288,7 +288,7 @@ function initAnimations() {
           start: "top 100%",
           end: "top+=100px top",
           scrub: true, // animation liée au scroll
-          markers: true, // debug visuel (à enlever en prod)
+          /* markers: true, */
         },
       },
     );
