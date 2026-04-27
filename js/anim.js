@@ -277,6 +277,23 @@ function initAnimations() {
       );
   });
 
+  mm.add("(max-width: 768px)", () => {
+    gsap.fromTo(
+      ".projets__wrapper",
+      { yPercent: 50 },
+      {
+        yPercent: 0,
+        scrollTrigger: {
+          trigger: projets,
+          start: "top 100%",
+          end: "top+=100px top",
+          scrub: true, // animation liée au scroll
+          markers: true, // debug visuel (à enlever en prod)
+        },
+      },
+    );
+  });
+
   // Setup for projects
 
   const projects = document.querySelectorAll(".projets__panel");
