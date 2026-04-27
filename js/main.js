@@ -1,11 +1,7 @@
-const ph = document.querySelector("#ph-2");
-const spacePh = ph.getBoundingClientRect();
+/* import { corner, ph2, cornerRect, ph2Rect } from "./utils.js"; */
 
-const corner = document.querySelector(".a-propos__part1-corner");
+/* corner.style.width = ph2Rect.width + 32 + "px";
+corner.style.height = ph2Rect.height + 32 + "px"; */
 
-console.log(corner);
-
-corner.style.width = spacePh.width + "px";
-corner.style.height = spacePh.height + "px";
-corner.style.left = spacePh.left + "px";
-corner.style.top = spacePh.top + "px";
+/* corner.style.left = ph2Rect.left + "px";
+corner.style.top = ph2Rect.top + "px"; */

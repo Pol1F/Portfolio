@@ -1,2 +1,9 @@
 $eiichiro-oda: "Bebas Neue", sans-serif;
 $font-body: "Manrope", sans-serif;
+
+$fontS-primary: 1rem;
+/* $fontS-primary: 1.125rem; */
+$fontS-m: 3.5rem;
+$fontS-l: 4rem;
+$fontS-xl: clamp(50px, 21vw, 250px);
+$fontS-xxl: clamp(50px, 21vw, 350px);

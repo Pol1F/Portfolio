@@ -4,6 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css" />
+
     <!-- Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -11,56 +14,93 @@
       href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap"
       rel="stylesheet"
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap"
       rel="stylesheet"
     />
 
-    <!-- CSS -->
-    <link rel="stylesheet" href="css/style.css" />
+    <!-- CDN -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"
+      defer
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"
+      defer
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollSmoother.min.js"
+      defer
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/SplitText.min.js"
+      defer
+    ></script>
 
-    <!-- JS -->
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/gsap.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/ScrollTrigger.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/ScrollSmoother.min.js"></script>
-    <title>Portfolio</title>
+    <!-- Script -->
+    <script type="module" src="js/anim.js" defer></script>
+
+    <title>Paulin Faivre</title>
   </head>
   <body>
     <header></header>
+    <div class="glassmorphism-top"></div>
+    <div class="glassmorphism-bottom"></div>
     <div id="smooth-wrapper">
       <div id="smooth-content">
         <section class="hero">
           <div class="hero__img">
-            <img class="hero__base" src="assets/img/base.png" />
-            <img class="hero__ph" id="ph-1" src="assets/img/ph-top-left.png" />
+            <img class="hero__base" src="assets/img/base2.png" />
+            <img
+              class="hero__ph"
+              id="ph-1"
+              src="assets/img/ph-top-left-berry.png"
+            />
             <img
               class="hero__ph"
               id="ph-2"
               src="assets/img/ph-bottom-center.png"
             />
-            <img class="hero__ph" id="ph-3" src="assets/img/ph-top-right.png" />
+            <img
+              class="hero__ph"
+              id="ph-3"
+              src="assets/img/ph-top-right-lunette.png"
+            />
           </div>
         </section>
+
+        <div class="space"></div>
+
         <main>
           <section class="a-propos">
             <div class="a-propos__container">
-              <h2>À propos</h2>
+              <h2 id="a-propos__title">À propos</h2>
               <div class="a-propos__grid">
                 <div class="a-propos__part1">
-                  <div class="a-propos__part1-corner"></div>
+                  <div class="a-propos__part1-corner">
+                    <div class="pfp"></div>
+                  </div>
                   <div class="a-propos__part1-text">
-                    <h1>PAULIN FAIVRE</h1>
-                    <p>STRASBOURG</p>
-                    <a href="mailto:paulin.faivre@etu.unistra.fr"
+                    <h1 class="is-invisible">PAULIN FAIVRE</h1>
+                    <p class="is-invisible">STRASBOURG</p>
+                    <a
+                      class="is-invisible"
+                      href="mailto:paulin.faivre@etu.unistra.fr"
                       >paulin.faivre@etu.unistra.fr</a
                     >
-                    <p>06 42 90 08 45</p>
+                    <p class="is-invisible">06 42 90 08 45</p>
+                    <a
+                      class="is-invisible"
+                      href="https://github.com/Pol1F"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >github.com/Pol1F</a
+                    >
                   </div>
                 </div>
                 <div class="a-propos__part2">
-                  <p>
+                  <p id="a-propos__biographie" class="is-invisible">
                     Lorem ipsum dolor sit amet consectetur. Gravida in dignissim
                     pretium urna cras ac pulvinar augue adipiscing. Tortor
                     fermentum vel ut felis cras pulvinar a in. Eu at aenean
@@ -71,7 +111,7 @@
                   </p>
                 </div>
                 <div class="a-propos__part3">
-                  <p>
+                  <p id="gsapS1txt1">
                     <span class="bold"
                       >Bachelor Universitaire de Technologie (BUT) en Métiers du
                       Multimédia et de l'Internet (MMI): parcours développement
@@ -81,7 +121,8 @@
                     IUT de Haguenau <br />
                     2025-2027
                   </p>
-                  <p>
+
+                  <p id="gsapS1txt2">
                     <span class="bold"
                       >Diplôme Universitaire de Technologie (DUT) Informatique :
                       parcours conception et développement d‘applications</span
@@ -91,7 +132,8 @@
                     <br />
                     2022-2025
                   </p>
-                  <p>
+
+                  <p id="gsapS1txt3">
                     <span class="bold"
                       >Baccalauréat Technologique STI2D : parcours Systèmes
                       d'Information et Numérique</span
@@ -105,13 +147,153 @@
               </div>
             </div>
           </section>
-          <div style="height: 5000px; width: 100%; z-index: 3"></div>
+
+          <div class="space"></div>
+
+          <section class="competences">
+            <div class="pin-height">
+              <div class="zeub">
+                <div class="competences__container">
+                  <h2 id="competences__title">COMPÉTENCES</h2>
+                  <div class="competences__lines">
+                    <div class="line">
+                      <span class="word competences-font">HTML</span>
+                      <span class="word competences-font">CSS</span>
+                      <span class="word"
+                        ><img src="./assets/SVG/icon/HTML.svg"
+                      /></span>
+                      <span class="word"
+                        ><img src="./assets/SVG/icon/CSS.svg"
+                      /></span>
+                    </div>
+                    <div class="line">
+                      <span class="word competences-font">JAVASCRIPT</span>
+                      <span class="word competences-font">PHP</span>
+                      <span class="word"
+                        ><img src="./assets/SVG/icon/JS.svg"
+                      /></span>
+                      <span class="word"
+                        ><img src="./assets/SVG/icon/PHP.svg"
+                      /></span>
+                    </div>
+                    <div class="line">
+                      <span class="word competences-font">JAVASCRIPT</span>
+                      <span class="word"
+                        ><img src="./assets/SVG/icon/JS.svg" />
+                      </span>
+                    </div>
+                    <div class="line">
+                      <span class="word competences-font">PHP</span>
+                      <span class="word"
+                        ><img src="./assets/SVG/icon/PHP.svg"
+                      /></span>
+                    </div>
+                    <div class="line">
+                      <span class="word competences-font">REACT</span>
+                      <span class="word competences-font">SYMFONY</span>
+                      <span class="word competences-font">LARAVEL</span>
+                      <span class="word">
+                        <img src="./assets/SVG/icon/React.svg" />
+                      </span>
+                      <span class="word">
+                        <img src="./assets/SVG/icon/Symfony.svg" />
+                      </span>
+                      <span class="word">
+                        <img src="./assets/SVG/icon/Laravel.svg" />
+                      </span>
+                    </div>
+                    <div class="line">
+                      <span class="word competences-font">REACT</span>
+                      <span class="word">
+                        <img src="./assets/SVG/icon/React.svg" />
+                      </span>
+                    </div>
+                    <div class="line">
+                      <span class="word competences-font">SYMFONY</span>
+                      <span class="word"
+                        ><img src="./assets/SVG/icon/Symfony.svg"
+                      /></span>
+                    </div>
+                    <div class="line">
+                      <span class="word competences-font">LARAVEL</span>
+                      <span class="word"
+                        ><img src="./assets/SVG/icon/Laravel.svg"
+                      /></span>
+                    </div>
+                    <div class="line">
+                      <span class="word competences-font">GIT</span>
+                      <span class="word">
+                        <img src="./assets/SVG/icon/Git.svg" />
+                      </span>
+                    </div>
+                    <div class="line">
+                      <span class="word competences-font">FIGMA</span>
+                      <span class="word">
+                        <img src="./assets/SVG/icon/Figma.svg" />
+                      </span>
+                    </div>
+                    <div class="line">
+                      <span class="word competences-font">ILLUSTRATOR</span>
+                      <span class="word competences-font">PHOTOSHOP</span>
+                      <span class="word">
+                        <img src="./assets/SVG/icon/Illustrator.svg" />
+                      </span>
+                      <span class="word">
+                        <img src="./assets/SVG/icon/PhotoShop.svg" />
+                      </span>
+                    </div>
+                    <div class="line">
+                      <span class="word competences-font">ILLUSTRATOR</span>
+                      <span class="word">
+                        <img src="./assets/SVG/icon/Illustrator.svg" />
+                      </span>
+                    </div>
+                    <div class="line">
+                      <span class="word competences-font">PHOTOSHOP</span>
+                      <span class="word">
+                        <img src="./assets/SVG/icon/PhotoShop.svg" />
+                      </span>
+                    </div>
+                    <div class="line">
+                      <span class="word competences-font">AFTEREFFECT</span>
+                      <span class="word">
+                        <img src="./assets/SVG/icon/AfterEffect.svg" />
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <div class="space"></div>
+
+          <section class="projets">
+            <div class="projets__container">
+              <div class="projets__wrapper-title">
+                <h2 id="projets__title">PROJETS</h2>
+              </div>
+              <div class="projets__wrapper">
+                <div class="projets__panel" id="pr1">
+                  <h3>DATACENTER</h3>
+                  <h4>PROJET 1</h4>
+                </div>
+                <div class="projets__panel" id="pr2">
+                  <h3>ALPTRACK</h3>
+                  <h4>PROJET 2</h4>
+                </div>
+                <div class="projets__panel" id="pr3">
+                  <h3>LA COULEUR DU ZÈBRE <br />FORMATION</h3>
+                  <h4>PROJET 3</h4>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <div style="height: 1000px"></div>
         </main>
         <footer></footer>
       </div>
     </div>
-
-    <script src="js/anim.js"></script>
-    <script src="js/main.js"></script>
   </body>
 </html>
