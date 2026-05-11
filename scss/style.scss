@@ -16,7 +16,6 @@ body {
 
 main {
   margin: 0 auto;
-  /* max-width: 1600px; */
 }
 
 section {
@@ -44,21 +43,18 @@ h2 {
   left: 50%;
   top: 0;
   transform: translateX(-50%);
-  /* transform: translate(-50%, 0); */
   font-size: v.$fontS-xl;
   white-space: nowrap;
   text-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
   -webkit-mask-image: linear-gradient(to top, transparent, black);
   mask-image: linear-gradient(to top, transparent, black);
   z-index: -1;
-  /* opacity: 0; */
 }
 
 h3 {
   font-size: clamp(3.25rem, 8vw, 10rem);
   color: black;
   letter-spacing: -2px;
-  /* line-height: 80px; */
   line-height: 0.9;
 }
 
@@ -219,11 +215,6 @@ a {
   width: 100%;
 }
 
-/* #a-propos__title {
-  left: 50%;
-  transform: translateX(-50%);
-}
- */
 .a-propos__grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -262,15 +253,6 @@ a {
     linear-gradient(white, white) bottom left,
     linear-gradient(white, white) bottom right,
     linear-gradient(white, white) bottom right;
-  /* background:
-    linear-gradient(red, red) top left,
-    linear-gradient(red, red) top left,
-    linear-gradient(rgb(255, 0, 0), rgb(255, 0, 0)) top right,
-    linear-gradient(rgb(255, 0, 0), rgb(255, 0, 0)) top right,
-    linear-gradient(rgb(255, 0, 0), rgb(255, 0, 0)) bottom left,
-    linear-gradient(rgb(255, 0, 0), rgb(255, 0, 0)) bottom left,
-    linear-gradient(rgb(255, 0, 0), rgb(255, 0, 0)) bottom right,
-    linear-gradient(white, rgb(255, 0, 0)) bottom right; */
   background-size:
     25px 2px,
     2px 25px;
@@ -283,7 +265,7 @@ a {
 .pfp {
   width: 150px;
   height: 192px;
-  background-image: url("../assets/img/ph-bottom-center.png");
+  background-image: url("../assets/img/ph-bottom-center.webp");
   background-size: cover;
   transition: 0.3s;
   opacity: 0;
@@ -291,7 +273,7 @@ a {
 }
 
 .pfp:hover {
-  background-image: url("../assets/img/ph-bottom-center-berry.png");
+  background-image: url("../assets/img/ph-bottom-center-berry.webp");
 }
 
 .a-propos__part1-text {
@@ -321,7 +303,6 @@ a {
   height: fit-content;
   display: flex;
   flex-direction: column;
-  /* justify-content: center; */
 }
 
 .pin-height {
@@ -342,11 +323,6 @@ a {
   position: relative;
 }
 
-/* #competences__title {
-  left: 50%;
-  transform: translateX(-50%);
-}
- */
 .competences__lines {
   display: flex;
   flex-direction: column;
@@ -359,13 +335,11 @@ a {
   gap: 8px;
 
   svg {
-    /* width: 36.5px; */
     width: clamp(2.28rem, 5.6vw, 7rem);
     height: auto;
   }
 
   img {
-    /* width: 36.5px; */
     width: clamp(2.28rem, 5.6vw, 7rem);
     height: auto;
   }
@@ -385,7 +359,6 @@ a {
 
 .competences-font {
   font-family: v.$eiichiro-oda;
-  /* font-size: 3.25rem; */
   font-size: clamp(3.25rem, 8vw, 10rem);
   font-weight: 400;
   letter-spacing: -2%;
@@ -399,7 +372,6 @@ a {
 
 // ------------------------------------SECTION PROJETS------------------------------------
 
-// $$$$
 .projets {
   min-height: 100vh;
   display: flex;
@@ -442,8 +414,6 @@ a {
   position: relative;
 }
 
-// $$$$
-
 .projets__panel--open {
   position: fixed;
   inset: 0;
@@ -462,7 +432,6 @@ a {
   gap: 2rem;
   height: 100%;
   width: 50%;
-  /* max-height: 1000px; */
   padding: 2rem 0 2rem 2rem;
 }
 
@@ -484,18 +453,13 @@ a {
   justify-content: space-between;
   gap: 32px;
   height: 100%;
-  /* max-height: 1000px; */
   width: 50%;
   overflow: hidden;
 
   img {
     width: 100%;
     height: 100%;
-    object-fit: contain; /* remplit sans déformer */
-
-    /* max-width: 100%; */
-    /* border-bottom-left-radius: 1rem;
-    border-top-left-radius: 1rem; */
+    object-fit: contain;
   }
 }
 
@@ -723,7 +687,6 @@ footer {
   }
 
   .projets__part2 {
-    /* justify-content: flex-start; */
     width: 100vw;
     height: fit-content;
     padding: 0 2rem 2rem 2rem;

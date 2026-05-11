@@ -12,6 +12,7 @@ function initAnimations() {
   const aPropos = document.querySelector(".a-propos");
   const competences = document.querySelector(".competences");
   const projets = document.querySelector(".projets");
+  const container = document.querySelector(".projets__wrapper");
 
   let smoother = ScrollSmoother.create({
     smooth: 2,
@@ -28,13 +29,11 @@ function initAnimations() {
       start: "top top",
       end: "bottom top",
       scrub: true,
-      /* markers: true, */
       reverse: false,
     },
   });
 
   gsap.to(ph2, {
-    /* y: cornerRect.top - ph2Rect.top, */
     y: () =>
       hero.getBoundingClientRect().bottom - ph2.getBoundingClientRect().top,
     opacity: 0,
@@ -44,11 +43,6 @@ function initAnimations() {
       end: "bottom top",
       scrub: true,
       invalidateOnRefresh: true,
-      /* markers: true, */
-      /* onLeave: (self) => {
-      self.kill(false);
-      gsap.to(ph2, { x: cornerRect.left - ph2Rect.left, duration: 1 });
-    }, */
       onLeave: (self) => {
         self.kill(false);
       },
@@ -62,12 +56,8 @@ function initAnimations() {
       start: "top top",
       end: "bottom top",
       scrub: true,
-      /* markers: true, */
     },
   });
-
-  /* y: () => hero.offsetHeight - base.offsetTop + 100, */
-
   // ------------------------------------Animation Section À Propos------------------------------------
 
   const tlAproposTitle = gsap.timeline({
@@ -76,7 +66,6 @@ function initAnimations() {
       start: "top 90%",
       end: "top+=100px top",
       scrub: true,
-      /* markers: true, */
     },
   });
 
@@ -93,7 +82,6 @@ function initAnimations() {
       trigger: hero,
       start: "bottom 50%",
       scrub: false,
-      /* markers: true, */
     },
   });
 
@@ -109,7 +97,6 @@ function initAnimations() {
     scrollTrigger: {
       trigger: "#a-propos__biographie",
       start: "top 80%",
-      /* markers: true, */
     },
   });
 
@@ -134,7 +121,6 @@ function initAnimations() {
     scrollTrigger: {
       trigger: "#gsapS1txt1",
       start: "top 100%",
-      /* markers: true, */
     },
   });
 
@@ -166,7 +152,6 @@ function initAnimations() {
       start: "top 90%",
       end: "top+=100px top",
       scrub: true,
-      /* markers: true, */
     },
   });
 
@@ -201,15 +186,10 @@ function initAnimations() {
 
   ScrollTrigger.create({
     trigger: ".pin-height",
-    /* start: () => {
-      const el = document.querySelector("#competences__title");
-      return "-" + el.offsetHeight / 1.3 + " top";
-    }, */
     start: "top top",
     end: "bottom bottom",
     pin: true,
     invalidateOnRefresh: true,
-    /* markers: true, */
   });
 
   // ------------------------------------Animation Section Projets------------------------------------
@@ -220,7 +200,6 @@ function initAnimations() {
       start: "top 90%",
       end: "top+=100px top",
       scrub: true,
-      /* markers: true, */
     },
   });
 
@@ -232,13 +211,9 @@ function initAnimations() {
     )
     .to("#projets__title", { opacity: 0, yPercent: -100, duration: 0.5 });
 
-  const container = document.querySelector(".projets__wrapper");
-
   let mm = gsap.matchMedia();
 
   mm.add("(min-width: 769px)", () => {
-    const container = document.querySelector(".projets__wrapper");
-
     gsap.to(container, {
       x: () => -(container.scrollWidth - window.innerWidth),
       ease: "none",
@@ -257,7 +232,6 @@ function initAnimations() {
         start: "top 100%",
         end: "bottom top",
         scrub: true,
-        /* markers: true, */
       },
     });
 
@@ -287,14 +261,11 @@ function initAnimations() {
           trigger: projets,
           start: "top 100%",
           end: "top+=100px top",
-          scrub: true, // animation liée au scroll
-          /* markers: true, */
+          scrub: true,
         },
       },
     );
   });
-
-  // Setup for projects
 
   const projects = document.querySelectorAll(".projets__panel");
 
@@ -314,40 +285,18 @@ function initAnimations() {
     const tlOpen = gsap.timeline({ paused: true });
 
     tlOpen
-
-      .fromTo(
-        prOpen,
-
-        { opacity: 0 },
-
-        { opacity: 1, duration: 0.7 },
-      )
-
-      .fromTo(
-        ".projets__part1",
-
-        { opacity: 0 },
-
-        { opacity: 1, duration: 0.7 },
-      )
-
+      .fromTo(prOpen, { opacity: 0 }, { opacity: 1, duration: 0.7 })
+      .fromTo(".projets__part1", { opacity: 0 }, { opacity: 1, duration: 0.7 })
       .fromTo(
         ".projets__part2 > :first-child",
-
         { opacity: 0, yPercent: -100 },
-
         { opacity: 1, yPercent: 0, duration: 0.7, ease: "power2.out" },
-
         "<",
       )
-
       .fromTo(
         ".projets__part2 > :last-child",
-
         { opacity: 0, yPercent: 100 },
-
         { opacity: 1, yPercent: 0, duration: 0.7, ease: "power2.out" },
-
         "<",
       );
 
@@ -395,26 +344,17 @@ function initAnimations() {
   ScrollTrigger.refresh();
 
   return () => {
-    // kill tous les ScrollTrigger
     ScrollTrigger.getAll().forEach((t) => t.kill());
 
-    // kill le smoother
     smoother.kill();
 
-    // revert SplitText
     split.revert();
     split2.revert();
+
+    mm.revert();
 
     cleanups.forEach((clean) => clean());
   };
 }
 
-let cleanup;
-
-window.addEventListener("load", () => {
-  cleanup = initAnimations();
-});
-
-window.addEventListener("beforeunload", () => {
-  cleanup && cleanup();
-});
+export { initAnimations };
